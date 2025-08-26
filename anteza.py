@@ -1,21 +1,4 @@
-"""
-Anteza Userbot + Control Bot (Telethon + Aiogram) [MODE PILIH GRUP VIA NOMOR]
-------------------------------------------------------------------
-Fitur:
-- Pilih mode: Manual / Saved Message / Forward.
-- Pilih grup tujuan dengan input nomor (misal: 1,2,3).
-- Info grup terpilih dikirim sebelum lanjut.
-- Input jeda (delay) setelah grup dipilih.
-- Konfirmasi sebelum broadcast.
-- Stop/batal broadcast.
-- Statistik dan watermark.
 
-Persiapan:
-- pip install telethon aiogram python-dotenv
-- Buat bot via @BotFather (ambil BOT_TOKEN).
-- Isi API_ID & API_HASH dari https://my.telegram.org/apps
-- Jalankan: python anteza.py
-"""
 import asyncio
 import json
 import os
@@ -36,10 +19,10 @@ from telethon.tl.functions.messages import GetHistoryRequest, ForwardMessagesReq
 from telethon.errors.rpcerrorlist import MessageIdInvalidError
 
 # ====== CONFIG ======
-API_ID = int(os.getenv("API_ID", "26981350"))
-API_HASH = os.getenv("API_HASH", "9b87a68263c5ef1a28607f7a42892546")
-BOT_TOKEN = os.getenv("BOT_TOKEN", "8019551175:AAEj8cOo8fjp4GcEw4uCwvz4_aDbAjg14bs")
-OWNER_ID = int(os.getenv("OWNER_ID", "1965456211"))
+API_ID = int(os.getenv("API_ID", ""))
+API_HASH = os.getenv("API_HASH", "")
+BOT_TOKEN = os.getenv("BOT_TOKEN", "")
+OWNER_ID = int(os.getenv("OWNER_ID", ""))
 WATERMARK_DEFAULT = "\n— Ubot by @disycels"
 SESSION_NAME = os.getenv("SESSION_NAME", "session_user")
 STATE_FILE = os.getenv("STATE_FILE", "state.json")
@@ -464,4 +447,5 @@ if __name__ == "__main__":
     try:
         asyncio.run(main())
     except (KeyboardInterrupt, SystemExit):
+
         write_log("Bot berhenti oleh signal")
